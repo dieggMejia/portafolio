@@ -1,0 +1,17 @@
+# Variables de entorno - NUNCA subir al repo
+.env
+
+# Dependencias
+node_modules/
+
+# Base de datos local SQLite (desarrollo)
+prisma/dev.db
+prisma/dev.db-journal
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

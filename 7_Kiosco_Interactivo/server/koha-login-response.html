@@ -1,0 +1,2147 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<!-- TEMPLATE FILE: intranet-main.tt -->
+
+
+
+
+
+
+
+
+
+<html lang="es-ES">
+<head>
+
+<title>Interfaz administrativa de Koha</title>
+<link type="text/css" href="/intranet-tmpl/prog/css/mainpage_23.0504000.css" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content="Koha 23.05.04" />
+
+ <style id="antiClickjack">body{display:none !important;}</style>
+
+
+<link rel="shortcut icon" href="https://www.uees.edu.sv/wp-content/uploads/2022/04/favicon.png" type="image/x-icon" />
+
+
+ <link href="/intranet-tmpl/lib/jquery/jquery-ui-1.13.1.min_23.0504000.css" rel="stylesheet" type="text/css">
+
+<link href="/intranet-tmpl/lib/bootstrap/bootstrap.min_23.0504000.css" rel="stylesheet" type="text/css">
+<link href="/intranet-tmpl/lib/bootstrap/bootstrap-theme.min_23.0504000.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="/intranet-tmpl/lib/font-awesome/css/font-awesome.min_23.0504000.css" type="text/css">
+<link rel="stylesheet" href="/intranet-tmpl/lib/datatables/datatables.min_23.0504000.css" type="text/css">
+<link type="text/css" rel="stylesheet" media="print" href="/intranet-tmpl/prog/css/print_23.0504000.css">
+
+
+
+
+ <link href="/intranet-tmpl/prog/css/staff-global_23.0504000.css" rel="stylesheet" type="text/css">
+
+
+<!-- local colors -->
+
+
+
+
+<script>
+var Koha = {};
+
+    var CAN_user_parameters_manage_column_config = 1;
+
+</script>
+
+
+ <script src="/intranet-tmpl/prog/es-ES/js/locale_data_23.0504000.js"></script>
+
+<script src="/intranet-tmpl/js/Gettext_23.0504000.js"></script>
+<script src="/intranet-tmpl/js/i18n_23.0504000.js"></script>
+
+
+<style>.btn.btn-primary, button.btn-primary {
+    background: #043968 none;
+    border: 1px solid #074e8c;
+    border-radius: 4px;
+  	color: #ffffff;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 400;
+    line-height: 1.42857143;
+    margin-bottom: 0;
+    text-align: center;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+#login {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 0px 0px rgb(170 170 170); 
+    margin: 4em auto;
+    padding: 1.5em;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 25em;
+}
+
+/*Boton de inicio de sesion*/
+#submit-button, #submit-button {
+  background-color: #074e8c;
+  border: 0px solid #074e8c;
+  color: #fff;
+}
+#submit-button:active, #submit-button:hover {
+    border: 0px solid #074e8c;
+    background-color: #074e8c;
+  	border-color: #074e8c;
+    color: #ffffff;
+}
+
+#login #login_error {
+    background: #074e8c;
+    border: 1px solid #074e8c;
+    color: #fff;
+    font-size: 120%;
+    line-height: 140%;
+    font-weight: bold;
+    margin: 1em 0;
+    padding: 0.5em;
+    text-align: center;
+    /* text-shadow: 0px 1px 1px #6C1010; */
+    filter: dropshadow(color=#6C1010, offx=0, offy=1);
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+.btn.btn-primary{
+color:#ffffff;
+}
+
+.btn.btn-primary:active, .btn.btn-primary:focus, .btn.btn-primary:hover, button.btn-primary:active, button.btn-primary:focus, button.btn-primary:hover {
+    border: 1px solid #074e8c;
+    background-color: #074e8c;
+    color: #ffffff;
+}
+
+#header_search .form-title {
+    padding: 0 16px 0 0;
+    background-color: #074e8c;
+    border-radius: 0 16px 16px 0;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
+    z-index: 2;
+    white-space: nowrap;
+    -ms-flex-preferred-size: 15%;
+    flex-basis: 15%;
+}
+
+#header_search {
+    background-color: #074e8c;
+    border-radius: 0;
+    border: 1px solid #074e8c;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 0 .8em;
+}
+
+#header_search>ul {
+    padding: 0;
+    margin: 0;
+    border-radius: 0 16px 16px 0;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+    align-items: center;
+    color: #fff;
+    background-color: #074e8c;
+    z-index: 2;
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+}
+
+#header_search button[type=submit],#header_search input[type=submit] {
+    height: 31px;
+    background-color: #5e595c;
+    color: #fff;
+    border: 0;
+    text-shadow: unset;
+    border-radius: 0 16px 16px 0;
+    margin-left: -16px;
+    margin-right: 1em;
+    padding-right: .9em
+}
+
+#header_search button[type=submit]:hover,#header_search input[type=submit]:hover {
+    background-color: #5e595c
+}
+
+#header_search .nav-tabs>li>a {
+    background-color: #074e8c;
+    border: 2px solid #074e8c;
+}
+
+#header_search .nav-tabs>li>a:hover {
+    background-color: #074e8c;
+    border: 2px solid #074e8c;
+    text-decoration: underline;
+}
+
+#breadcrumbs a[href="/cgi-bin/koha/mainpage.pl"] {
+    color: #074e8c;
+    visibility: hidden;
+    font-size: 1px;
+    letter-spacing: -1px;
+}
+
+ul.biglinks-list li a.icon_general:hover {
+    background-color: #074e8c;
+    color: #fff;
+}
+
+a {
+    color: #074e8c;
+    text-decoration: none;
+}
+
+.buttons-list li a:hover {
+    background-color: #074e8c;
+    color: #fff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #074e8c;
+}
+
+.nav-tabs>li>a {
+    background-color: #074e8c;
+    border: 2px solid #074e8c;
+  	border-radius: 5px;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-right: .4em;
+    padding: .5em 1em;
+}
+
+.nav-tabs>li>a:hover {
+    background-color: #074e8c;
+    border: 2px solid #074e8c;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-right: .4em;
+    padding: .5em 1em;
+}
+
+.nav-tabs>li.active a, .nav-tabs>li.active a:focus, .nav-tabs>li.active a:hover {
+    background-color: #eff3f7;
+    border: 2px solid #eff3f7;
+  	border-radius: 5px;
+    color: #111;
+    cursor: default;
+    padding: .5em 1em;
+}
+
+body {
+    color: #074e8c;
+  	background-color: #ffffff;
+}
+
+#menu ul li.active>a, #menu ul li a.current, #menu ul li a:hover, #navmenulist ul li.active>a, #navmenulist ul li a.current, #navmenulist ul li a:hover {
+    background-color: #eff3f7;
+    text-decoration: none;
+    color: #074e8c;
+    border-left: 5px solid #074e8c;
+    font-weight: 700;
+}
+
+.branchgriditem {
+    background-color: #fff;
+    border: 1px solid #074e8c;
+    border-radius: 5px;
+    display: table-cell;
+    float: left;
+    margin: 3px;
+    padding: .3em;
+}
+
+a.clear_date {
+    color: #074e8c;
+    font-size: 130%;
+    vertical-align: middle;
+}
+
+a.clear_date:hover {
+    color: #074e8c;
+}
+
+.flatpickr-day.today {
+    border-color: #074e8c;
+}
+
+.flatpickr-day.today:hover {
+    border-color: #074e8c;
+    background-color: #074e8c;
+    color: #ffffff;
+}
+
+.flatpickr-day.endRange, .flatpickr-day.endRange.inRange, .flatpickr-day.endRange.nextMonthDay, .flatpickr-day.endRange.prevMonthDay, .flatpickr-day.endRange:focus, .flatpickr-day.endRange:hover, .flatpickr-day.selected, .flatpickr-day.selected.inRange, .flatpickr-day.selected.nextMonthDay, .flatpickr-day.selected.prevMonthDay, .flatpickr-day.selected:focus, .flatpickr-day.selected:hover, .flatpickr-day.startRange, .flatpickr-day.startRange.inRange, .flatpickr-day.startRange.nextMonthDay, .flatpickr-day.startRange.prevMonthDay, .flatpickr-day.startRange:focus, .flatpickr-day.startRange:hover {
+    background: #074e8c;
+    box-shadow: none;
+    color: #ffffff;
+    border-color: #074e8c;
+}
+
+.flatpickr-day:hover {
+    background: #eff3f7;
+    border-color: #eff3f7;
+}
+
+.flatpickr-day {
+    border-radius: 5px;
+}
+
+.flatpickr-current-month input.cur-year {
+    background: #eff3f7;
+    box-sizing: border-box;
+    color: inherit;
+    cursor: text;
+    padding: 0 0 0 .5ch;
+    margin: 0;
+    display: inline-block;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: 300;
+    line-height: inherit;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    vertical-align: initial;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.flatpickr-months .flatpickr-next-month, .flatpickr-months .flatpickr-prev-month {
+    text-decoration: none;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    height: 34px;
+    padding: 10px;
+    z-index: 3;
+    color: #074e8c;
+    fill: rgba(0,0,0,.9);
+}
+
+.flatpickr-months:hover .flatpickr-next-month:hover, .flatpickr-months:hover .flatpickr-prev-month:hover {
+    color: #074e8c;
+}
+
+.shortcut-buttons-flatpickr-wrapper .shortcut-buttons-flatpickr-buttons .shortcut-buttons-flatpickr-button {
+    background: transparent none;
+    border: 0;
+    color: #074e8c;
+    font-size: 90%;
+    margin: 2px;
+}
+
+fieldset legend {
+    border-bottom: 0 none;
+    color: #074e8c;
+    float: left;
+    font-weight: 700;
+}
+
+.label, label {
+    color: #074e8c;
+    display: inline;
+    font-size: inherit;
+    font-weight: 400;
+    max-width: inherit;
+    padding: 0;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+h2, h3 {
+    font-weight: 700;
+    color: #000;
+}
+
+ul.biglinks-list li a.icon_general {
+    -ms-flex-align: center;
+    align-items: center;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    color: #074e8c;
+    display: -ms-flexbox;
+    display: flex;
+    font-size: large;
+  	font-weight: bold;
+    height: 50px;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.dialog.message {
+    background-color:  #074e8c;
+    text-align: center;
+  	color: #ffffff;
+  	border-radius: 5px;
+}
+
+nav.breadcrumb [aria-current=page] {
+    color: #074e8c;
+    text-decoration: none;
+}
+
+#header .dropdown-menu {
+    background-color: #000000;
+    font-size: 13px;
+}
+
+#header .dropdown-menu li a:hover {
+    color: #fff;
+  	background-color: #074e8c;
+}
+
+#changelanguage {
+    background: #fff none;
+    border-top: 1px solid #074e8c;
+    min-height: 20px;
+}
+
+#changelanguage .navbar-nav li a {
+    color: #074e8c;
+    line-height: 20px;
+    padding: .4em 15px;
+}
+
+#i18nMenu .navbar-text .currentlanguage {
+    color: #074e8c;
+    font-weight: 700;
+}
+
+.navbar-fixed-bottom .nav>li {
+    border-right: 1px solid #074e8c;
+}
+
+#catalog-search-dropdown>a {
+    border-left: 1px solid #074e8c;
+    margin-right: .6em;
+    padding: .4em .6em;
+}
+
+#catalog-search-dropdown>a.catalog-search-dropdown-hover, #catalog-search-dropdown>a:hover {
+    background-color: #074e8c;
+    border-left: 1px solid #074e8c;
+}
+
+#catalog-search-link {
+    border-right: 1px solid #074e8c;
+    padding-right: .3em;
+}
+
+
+a {
+    color: #074e8c;
+}
+
+a:hover {
+    color: #074e8c;
+}
+
+
+.dialog.alert, .dialog.error {
+    background-color: #eff3f7;
+    color: #074e8c;
+    text-align: center;
+    text-shadow: none;
+}
+
+.alert {
+    box-shadow: inset 0 0px 0 #043968, 0 0px 0px #074e8c;
+}
+
+tbody tr:nth-child(odd) td {
+    background-color: #eff3f7;
+}
+.advsearch td {
+    border: 1px solid #074e8c;
+    padding: .3em .4em;
+}
+
+td {
+    background-color: #eff3f7;
+    vertical-align: top;
+}
+
+#toolbar, .btn-toolbar {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    background-color: #eff3f7;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    padding: 5px;
+}
+
+.btn.btn-link, button.btn-link {
+    background: #eff3f7;
+    border: 0;
+}
+
+.btn-link {
+    font-weight: 400;
+    color: #074e8c;
+    border-radius: 5px;
+}
+
+.btn-link:hover {
+    color: #ffffff;
+}
+
+#toolbar:hover .btn.btn-default:hover, .btn-toolbar:hover .btn.btn-default:hover {
+    color: #FFFFFF;
+  	 background-color: #074e8c;
+}
+
+.navbar {
+    background-color: #000000;
+    border: 0;
+}
+
+.btn, button {
+    background: #043968 none;
+    border: 1px solid #074e8c;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 400;
+    line-height: 1.42857143;
+    margin-bottom: 0;
+    text-align: center;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.btn:hover, button:hover {
+    background-color: #074e8c;
+  	border: 1px solid #ffffff;
+}
+
+.nav-tabs>li.active a, .nav-tabs>li.active a:focus, .nav-tabs>li.active a:hover {
+    background-color: #074e8c;
+    border: 2px solid #eff3f7;
+    border-radius: 5px;
+    color: #eee;
+    cursor: default;
+    padding: .5em 1em;
+}
+
+#toolbar .btn.btn-default, .btn-toolbar .btn.btn-default {
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    cursor: pointer;
+    background-image: none;
+    padding: 6px 12px;
+    box-shadow: none;
+    border-radius: 4px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    font-size: 100%;
+    background-color: transparent;
+    border: 0;
+    display: inline-block;
+    color: #000000;
+}
+
+input.submit {
+    background: #043968 none;
+    border: 1px solid #074e8c;
+  	color: #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: 400;
+    line-height: 1.42857143;
+    margin-bottom: 0;
+    text-align: center;
+    -ms-touch-action: manipulation;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    vertical-align: middle;
+    white-space: nowrap;
+    padding: .5em 1em;
+}
+
+input.submit:hover{
+	background: #043968 none;
+    border: 1px solid #074e8c;
+  	color: #ffffff;
+}
+
+::selection {
+    background: #074e8c;
+    color: #fff;
+}
+
+.hint {
+    color: #000;
+    font-size: 95%;
+}
+
+#menu, #navmenulist {
+    background-color: #eff3f7;
+    display: block;
+    padding: 1em 0;
+  	border-radius: 5px;
+}
+
+.searchheader {
+    background-color: #eff3f7;
+    box-shadow: 0 0 0px 0px rgba(0,0,0,.2); 
+  	border-radius: 5px;
+    font-size: 80%;
+    margin-top: .5em;
+    margin-bottom: .5em;
+    padding: 5px;
+    width: 100%;
+    display: block;
+}
+
+.btn.btn-default, button.btn-default {
+    color: #fff;
+}
+
+.btn.btn-primary.dropdown-toggle, button.btn-primary.dropdown-toggle {
+    border-left: 1px solid #074e8c;
+}
+
+.btn-primary:active:hover, .btn-primary.active:hover, .open>.dropdown-toggle.btn-primary:hover, .btn-primary:active:focus, .btn-primary.active:focus, .open>.dropdown-toggle.btn-primary:focus, .btn-primary:active.focus, .btn-primary.active.focus, .open>.dropdown-toggle.btn-primary.focus {
+    color: #eee;
+    background-color: #074e8c;
+    border-color: #074e8c;
+}
+
+.btn-primary:active, .btn-primary.active, .open>.dropdown-toggle.btn-primary {
+    color: #eee;
+    background-color: #074e8c;
+    background-image: none;
+    border-color: #074e8c;
+}
+
+.btn.btn-primary:active, .btn.btn-primary:focus, button.btn-primary:active, button.btn-primary:focus {
+    box-shadow: inset 0 0 0 1px #074e8c;
+}
+.btn.btn-primary:active, .btn.btn-primary:focus, .btn.btn-primary:hover, button.btn-primary:active, button.btn-primary:focus, button.btn-primary:hover {
+    background: #043968 none;
+    border: 1px solid #074e8c;
+}
+
+.btn-group>.btn:first-child:not(:last-child):not(.dropdown-toggle) {
+    border-right: 1px solid #074e8c;
+}
+
+.pager.bottom {
+    border-bottom: 1px solid #074e8c;
+    padding-bottom: 1em;
+}
+
+#menu h5, #navmenulist h5 {
+    padding-left: .5em;
+    color: #074e8c;
+    font-weight: 700;
+    font-size: 1.3em;
+    margin-top: 0;
+}
+
+#results_batch_ops{
+	color: #ffffff;
+	background-color: #074e8c;
+}
+
+.pagination>.active>a, .pagination>.active>span, .pagination>.active>a:hover, .pagination>.active>span:hover, .pagination>.active>a:focus, .pagination>.active>span:focus {
+    z-index: 3;
+    color: #fff;
+    cursor: default;
+    background-color: #074e8c;
+    border-color: #074e8c;
+}
+
+
+.pagination>li>a:hover, .pagination>li>span:hover, .pagination>li>a:focus, .pagination>li>span:focus {
+    z-index: 2;
+    color: #074e8c;
+    background-color: #eff3f7;
+    border-color: #074e8c;
+}
+
+.pagination>li>a, .pagination>li>span {
+    position: relative;
+    float: left;
+    padding: 6px 12px;
+    margin-left: -1px;
+    line-height: 1.42857143;
+    color: #074e8c;
+    text-decoration: none;
+    background-color: #eff3f7;
+    border: 1px solid #074e8c;
+}
+
+.highlight_toggle {
+    color: #074e8c;
+    padding: .3em;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    font-size: 100%;
+}
+
+#search-facets h4 {
+    background-color: #074e8c;
+    border-radius: 0 4px 0 0;
+    color: #ffffff;
+    font-size: 100%;
+    margin: 0;
+    padding: .4em .2em;
+    text-align: center;
+}
+
+#search-facets {
+    background-color: #eff3f7;
+    border-radius: 0 5px 0 0;
+}
+
+.no-image {
+    background-color: #074e8c;
+    border: 1px solid #074e8c;
+    border-radius: 5px;
+    color: #ffffff;
+    display: block;
+    font-size: 86%;
+    font-weight: 700;
+    margin: 1em auto;
+    padding: 1em;
+    text-align: center;
+    width: 75px;
+}
+
+table thead {
+    border-bottom: 2px solid #074e8c;
+}
+
+td, th {
+    border-bottom: 1px solid #074e8c;
+    border-left: 1px solid #074e8c;
+    padding: .2em .9em;
+}
+
+table.dataTable thead td, table.dataTable thead th {
+    border-bottom: 1px solid #074e8c;
+    border-left: 1px solid #074e8c;
+    padding: .5em;
+}
+
+.btn-default:active, .btn-default.active, .open>.dropdown-toggle.btn-default {
+    color: #f5f5f5;
+    background-color: #074e8c;
+    background-image: none;
+    border-color: #074e8c;
+}
+
+.btn-default:active:hover, .btn-default.active:hover, .open>.dropdown-toggle.btn-default:hover, .btn-default:active:focus, .btn-default.active:focus, .open>.dropdown-toggle.btn-default:focus, .btn-default:active.focus, .btn-default.active.focus, .open>.dropdown-toggle.btn-default.focus {
+    color: #fff;
+    background-color: #074e8c;
+    border-color: #074e8c;
+}
+
+a.browse-button {
+    color: #074e8c;
+}
+
+#browse-return-to-results {
+    background-color: #074e8c;
+  	color: #ffffff;
+    border: 1px solid #074e8c;
+    border-bottom-width: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    display: block;
+    padding: .5em;
+    text-align: center;
+}
+
+.patroninfo {
+    margin-right: .5em;
+    padding-top: 1em;
+    background-color: #eff3f7;
+    color: #000;
+    left: -10px;
+    width: 100%;
+    padding-bottom: 25px;
+}
+
+button, input, optgroup, select, textarea {
+    color: #074e8c;
+    font: inherit;
+    margin: 0;
+}
+
+.btn-secondary:hover{
+	color: #ffffff;
+}
+
+.btn-secondary{
+	color: #ffffff;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #043968 none;
+    border: 0;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    color: #ffffff !important;
+    border: 1px solid #074e8c;
+  	background: #043968
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+    cursor: default;
+    color: #043968 !important;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pager .disabled>a, .pager .disabled>a:hover, .pager .disabled>a:focus, .pager .disabled>span {
+    color: #074e8c;
+    cursor: not-allowed;
+    background-color: #fff;
+}
+
+.modal-content {
+    background-color: #eff3f7;
+}
+
+.modal-footer {
+    border-top: 1px solid #074e8c;
+}
+
+.modal-header {
+    border-bottom: 1px solid #074e8c;
+}
+
+#members a.clearsh {
+    color: #074e8c;
+    font-size: 80%;
+    font-weight: 400;
+    padding-bottom: .6rem;
+    padding-top: .6rem;
+}
+
+#members a.clearsh:hover {
+    color: #074e8c;
+}</style>
+
+
+
+
+
+</head>
+
+<body id="main_intranet-main" class="intranet-main">
+ 
+
+
+
+
+<nav class="navbar">
+ <div class="navbar-header">
+ <a href="#" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#header" aria-expanded="false" aria-controls="header">
+ <i class="fa fa-bars"></i> Menú </a>
+ <a id="logo" class="navbar-brand" href="/cgi-bin/koha/mainpage.pl"><img src="/intranet-tmpl/prog/img/picto-koha.svg" alt="Koha"></a>
+ </div>
+
+ <div id="header" class="navbar-collapse collapse">
+ <ul id="toplevelmenu" class="nav navbar-nav">
+ <li><a href="/cgi-bin/koha/circ/circulation-home.pl">Circulación</a></li>
+ <li><a href="/cgi-bin/koha/members/members-home.pl">Usuarios</a></li>
+ <li id="catalog-search-link">
+ <a href="/cgi-bin/koha/catalogue/search.pl">Buscar</a>
+ </li>
+ <li class="dropdown" id="catalog-search-dropdown">
+ <a href="/cgi-bin/koha/catalogue/search.pl" class="dropdown-toggle" data-toggle="dropdown"><b class="caret"></b></a>
+ <ul class="dropdown-menu dropdown-menu-right">
+ <li><a href="/cgi-bin/koha/catalogue/search.pl">Búsqueda avanzada</a></li>
+ <li><a href="/cgi-bin/koha/catalogue/itemsearch.pl">Búsqueda de ítem</a></li>
+ </ul>
+ </li>
+ 
+ <li class="dropdown">
+ <a href="/cgi-bin/koha/mainpage.pl" class="dropdown-toggle" data-toggle="dropdown">Más <b class="caret"></b></a>
+ <ul class="dropdown-menu dropdown-menu-right">
+ <li><a href="/cgi-bin/koha/virtualshelves/shelves.pl">Listas</a></li>
+ 
+ <li><a href="/cgi-bin/koha/cataloguing/cataloging-home.pl">Catalogación</a></li>
+ 
+ 
+ <li><a href="/cgi-bin/koha/acqui/acqui-home.pl">Adquisiciones</a></li>
+ 
+ <li><a href="/cgi-bin/koha/authorities/authorities-home.pl">Autoridades</a></li>
+ 
+ 
+ <li><a href="/cgi-bin/koha/serials/serials-home.pl">Publicaciones periódicas</a></li>
+ 
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/reports/reports-home.pl">Informes</a></li>
+ 
+ 
+ <li><a href="/cgi-bin/koha/suggestion/suggestion.pl">Sugerencias</a></li>
+ 
+ 
+ <li><a href="/cgi-bin/koha/tools/tools-home.pl">Herramientas</a></li>
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/admin/admin-home.pl">Administración</a></li>
+ 
+ <li><a href="/cgi-bin/koha/about.pl">Acerca de Koha</a></li>
+ </ul>
+ </li>
+ </ul>
+
+ <ul class="nav navbar-nav">
+ 
+ </ul>
+
+ <ul id="user-menu" class="nav navbar-nav navbar-right">
+ 
+ <li class="dropdown">
+ <a href="#" id="logged-in-menu" role="button" class="dropdown-toggle" data-toggle="dropdown">
+ <span id="logged-in-info-brief">
+ <i class="fa fa-user"></i>
+ </span>
+ <span id="logged-in-info-full">
+ 
+ <span class="loggedinusername is_superlibrarian">Kiosco API</span>
+
+ 
+ <strong>
+ <span class="logged-in-branch-name">Biblioteca Central</span>
+ <span class="logged-in-branch-code content_hidden">1</span>
+ </strong>
+ 
+ 
+ 
+ </span>
+ <b class="caret"></b>
+ </a>
+ <ul class="dropdown-menu dropdown-menu-right" role="menu" aria-labelledby="logged-in-menu">
+
+ <li class="loggedin-menu-label">
+ Conectado como:<br />
+ <span class="loggedinusername">Kiosco API</span>
+ </li>
+ <li class="loggedin-menu-label">
+  Ubicación: <br />
+ <span class="logged-in-branch-name">Biblioteca Central</span>
+ <span class="logged-in-branch-code content_hidden">1</span>
+ 
+ </li>
+
+ 
+
+ 
+
+ 
+ <li role="separator" class="loggedin-menu-label divider"></li>
+ <li>
+ 
+ <a class="toplinks" href="/cgi-bin/koha/circ/set-library.pl">Seleccionar biblioteca</a>
+ 
+ </li>
+ 
+ 
+
+ 
+ <li class ="toplinks-myaccount">
+ <a class="toplinks" href="/cgi-bin/koha/members/moremember.pl?borrowernumber=82849">Mi cuenta</a>
+ </li>
+ <li class="toplinks-mycheckouts">
+ <a class="toplinks" href="/cgi-bin/koha/circ/circulation.pl?borrowernumber=82849">Mis préstamos</a>
+ </li>
+ 
+ <li>
+ <a id="logout" class="toplinks" href="/cgi-bin/koha/mainpage.pl?logout.x=1">Salir</a>
+ </li>
+ </ul>
+ </li>
+ 
+
+
+
+ 
+ </ul>
+ </div>
+
+
+ 
+
+</nav>
+
+
+ <!-- home-search.inc -->
+<div id="header_search" role="tablist">
+ <div class="tab-content">
+ 
+ 
+ <!-- patron-search-box.inc -->
+ 
+ <div id="circ_search" role="tabpanel" class="tab-pane active">
+ 
+ <form action="/cgi-bin/koha/circ/circulation.pl" id="patronsearch" method="post">
+ <div class="form-title">
+ <label class="control-label" for="findborrower">Préstamo</label>
+ </div>
+
+ <div class="form-content">
+ <input autocomplete="off" class="head-searchbox form-control" id="findborrower" name="findborrower" placeholder="Ingrese el número de carné del usuario o parte de su nombre" size="40" type="text" />
+
+ 
+ </div>
+
+ <button type="submit"><i class="fa fa-arrow-right"></i></button>
+ </form>
+ </div>
+ <!-- /patron-search-box.inc -->
+
+
+ 
+ <!-- checkin-search-box.inc -->
+ 
+ <div id="checkin_search" role="tabpanel" class="tab-pane">
+ 
+ <form method="post" action="/cgi-bin/koha/circ/returns.pl" autocomplete="off">
+ <div class="form-title">
+ <label class="control-label">Devolución</label>
+ </div>
+
+ <div class="form-content">
+ <input accesskey="r" class="head-searchbox form-control" id="ret_barcode" name="barcode" placeholder="Escanear un código de barras devolver" size="40" type="text" />
+ </div>
+ <button type="submit"><i class="fa fa-arrow-right"></i></button>
+ </form>
+ </div>
+ <!-- /checkin-search-box.inc -->
+
+
+ 
+ <!-- renew-search-box.inc -->
+ 
+ <div id="renew_search" role="tabpanel" class="tab-pane">
+ 
+ <form method="post" action="/cgi-bin/koha/circ/renew.pl" autocomplete="off">
+ <div class="form-title">
+ <label class="control-label">Renovar</label>
+ </div>
+
+ <div class="form-content">
+ <input accesskey="r" class="head-searchbox form-control" id="ren_barcode" name="barcode" placeholder="Escanear un código de barras para renovar" size="40" type="text" />
+ </div>
+ <button type="submit"><i class="fa fa-arrow-right"></i></button>
+ </form>
+ </div>
+ <!-- /renew-search-box.inc -->
+
+
+ 
+ 
+ <!-- member-search-box.inc -->
+
+
+
+
+ 
+ <div id="patron_search" role="tabpanel" class="tab-pane">
+ 
+ <form method="post" action="/cgi-bin/koha/members/member.pl">
+ <input type="hidden" name="quicksearch" value="1" />
+
+ <div class="form-title">
+ <label class="control-label">Buscar usuarios</label>
+ </div>
+
+ <div class="form-content">
+ 
+ <input class="head-searchbox form-control" id="searchmember" name="searchmember" placeholder="Ingrese el número de carné del usuario o parte de su nombre" size="25" type="text" value="" />
+ 
+
+ <button type="button" class="form-extra-content-toggle"><i class="fa fa-sliders"></i></button>
+ </div>
+
+ <button type="submit"><i class="fa fa-arrow-right"></i></button>
+
+ <div class="form-extra-content">
+ <div>
+  
+ <label for="searchfieldstype" class="control-label">Campo de búsqueda:</label>
+ <select name="searchfieldstype" id="searchfieldstype" class="form-control">
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <option value=firstname,middle_name,surname,othernames,cardnumber,userid><span>Estándar</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=surname><span>Apellidos</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=cardnumber><span>Número de Carné</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=email,emailpro,B_email><span>Todos los correos electrónicos</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=borrowernumber><span>Borrowernumber</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=userid><span>Nombre de usuario</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=phone,phonepro,B_phone,altcontactphone,mobile><span>Todos los teléfonos</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=streetnumber,streettype,address,address2,city,state,zipcode,country><span>Dirección completa</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=dateofbirth><span>Fecha de nacimiento</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=sort1><span>Ordenar 1</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=sort2><span>Ordenar 2</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=firstname><span>Nombre</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=middle_name><span>Nombre intermedio</span></option>
+ 
+ 
+ 
+ 
+ 
+ <option value=othernames><span>Otro nombre</span></option>
+ 
+ 
+ </select>
+ </div>
+
+ <div>
+ <label for="searchtype" class="control-label">Tipo de búsqueda</label>
+ <select name="searchtype" id="searchtype" class="form-control">
+ 
+ <option value='starts_with' selected='selected'>Comienza con</option>
+ <option value='contains'>Contiene</option>
+ 
+ </select>
+ </div>
+
+ <div>
+ 
+ <label for="branchcode" class="control-label">Biblioteca</label>
+ <select name="branchcode_filter" id="branchcode" class="form-control">
+ 
+ <option value="">Cualquiera</option>
+ 
+ 
+ 
+ 
+ <option value="3">Biblioteca Área Clínica Santa Ana</option>
+ 
+ 
+ 
+ <option value="4">Biblioteca Área Clínica Zacamil</option>
+ 
+ 
+ 
+ <option value="1">Biblioteca Central</option>
+ 
+ 
+
+ </select>
+ </div>
+
+ <div>
+ 
+ <label for="categorycode" class="control-label">Categoría</label>
+ <select name="categorycode_filter" id="categorycode" class="form-control">
+ <option value="">Cualquiera</option>
+ 
+ 
+ <option value="AD">Administrativo</option>
+ 
+ 
+ 
+ <option value="ST">Alumnos</option>
+ 
+ 
+ 
+ <option value="ET">Alumnos en Proc.Tesis</option>
+ 
+ 
+ 
+ <option value="DE">Directorio Ejecutivo</option>
+ 
+ 
+ 
+ <option value="T">Docentes</option>
+ 
+ 
+ 
+ <option value="S">Equipo</option>
+ 
+ 
+ 
+ <option value="EG">GRADUADOS</option>
+ 
+ 
+ 
+ <option value="PI">Préstamo interno</option>
+ 
+ 
+ 
+ <option value="VT">Visitante</option>
+ 
+ 
+ </select>
+ </div>
+ </div>
+ </form>
+ </div>
+
+<!-- /member-search-box.inc -->
+
+ 
+ 
+ 
+
+
+ <!-- catalogue-search-box.inc -->
+ 
+ <div id="catalog_search" role="tabpanel" class="tab-pane">
+ 
+ <form action="/cgi-bin/koha/catalogue/search.pl"  method="get" id="cat-search-block">
+ <div class="form-title">
+ <label class="control-label">Buscar en el catálogo</label>
+ </div>
+
+ <div class="form-content">
+ 
+ <input class="query form-text head-searchbox form-control" id="search-form" name="q" placeholder="Ingrese palabras clave para la búsqueda" size="20" title="Ingrese los términos de búsqueda." type="text" value="" />
+ 
+
+ 
+ <button type="button" class="form-extra-content-toggle"><i class="fa fa-sliders"></i></button>
+ 
+ </div>
+ <button type="submit"><i class="fa fa-arrow-right"></i></button>
+
+ <div class="form-extra-content">
+ 
+ <div>
+ <label for="idx">Buscar en el índice</label>
+ 
+
+ <select class="advsearch" name="idx" id="idx">
+
+ 
+ <option value="kw">Palabra clave</option>
+ 
+ 
+ <option value="kw,phr">&nbsp;&nbsp;&nbsp;&nbsp; Palabra clave como frase</option>
+ 
+ 
+ <option value="au">Autor</option>
+ 
+ 
+ <option value="au,phr">&nbsp;&nbsp;&nbsp;&nbsp; Autor como frase</option>
+ 
+ 
+ <option value="cpn">&nbsp;&nbsp;&nbsp;&nbsp; Nombre corporativo</option>
+ 
+ 
+ <option value="cfn">&nbsp;&nbsp;&nbsp;&nbsp; Nombre de conferencia</option>
+ 
+ 
+ <option value="cpn,phr">&nbsp;&nbsp;&nbsp;&nbsp; Nombre corporativo como frase</option>
+ 
+ 
+ <option value="cfn,phr">&nbsp;&nbsp;&nbsp;&nbsp; Nombre de conferencia como frase</option>
+ 
+ 
+ <option value="pn">&nbsp;&nbsp;&nbsp;&nbsp; Nombre personal</option>
+ 
+ 
+ <option value="pn,phr">&nbsp;&nbsp;&nbsp;&nbsp; Nombre personal como frase</option>
+ 
+ 
+ <option value="ti">Título</option>
+ 
+ 
+ <option value="ti,phr">&nbsp;&nbsp;&nbsp;&nbsp; Título como frase</option>
+ 
+ 
+ <option value="se">&nbsp;&nbsp;&nbsp;&nbsp; Título de la serie</option>
+ 
+ 
+ <option value="su">Tema</option>
+ 
+ 
+ <option value="su,phr">&nbsp;&nbsp;&nbsp;&nbsp; Materia como frase</option>
+ 
+ 
+ 
+ <option value="bc">Código de barras</option>
+ 
+ 
+ <option title="Ingresar el valor del código de ubicación para buscar" value="location,wrdl">Ubicación topográfica (código)</option>
+ 
+ 
+ 
+ <option value="ident">Numero estándar</option>
+ 
+ 
+ 
+ <option value="nb">&nbsp;&nbsp;&nbsp;&nbsp; ISBN</option>
+ 
+ 
+ <option value="ns">&nbsp;&nbsp;&nbsp;&nbsp; ISSN</option>
+ 
+ 
+ 
+ <option value="callnum">&nbsp;&nbsp;&nbsp;&nbsp; Signatura</option>
+ 
+ 
+ 
+ <option value="ln,rtrn">Idioma</option>
+ 
+ 
+ <option value="nt">Notas/comentarios</option>
+ 
+ 
+ 
+ <option value="curriculum">Currículum</option>
+ 
+ 
+ 
+ <option value="pb">Editor</option>
+ 
+ 
+ <option value="pl">Ubicación de editorial</option>
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <option value="yr,st-year">Fecha de publicación (aaaa-aaaa)</option>
+ 
+ 
+ <option value="acqdate,st-date-normalized">Fecha de adquisición (aaaa-mm-dd)</option>
+ 
+</select>
+
+ </div>
+ 
+
+ 
+ </div>
+ </form>
+ </div>
+ <!-- /catalogue-search-box.inc -->
+
+
+ 
+ </div><!-- /.tab-content -->
+ <ul class="nav nav-tabs" role="tablist">
+ 
+ <li role="presentation" class="active">
+ <a aria-controls="circ_search" aria-expanded="true" class="keep_text" data-toggle="tab" href="#circ_search" role="tab" title="Préstamo"><i class="fa fa-upload"></i> <span class="tab-title">Préstamo</span></a>
+ </li>
+ <li role="presentation">
+ <a aria-controls="checkin_search" class="keep_text" data-toggle="tab" href="#checkin_search" role="tab" title="Devolución"><i class="fa fa-download"></i> <span class="tab-title">Devolución</span></a>
+ </li>
+ <li role="presentation">
+ <a aria-controls="renew_search" class="keep_text" data-toggle="tab" href="#renew_search" role="tab" title="Renovar"><i class="fa fa-retweet"></i> <span class="tab-title">Renovar</span></a>
+ </li>
+ 
+ 
+ <li role="presentation">
+ <a aria-controls="patron_search" class="keep_text" data-toggle="tab" href="#patron_search" role="tab" title="Buscar usuarios"><i class="fa fa-fw fa-id-card-o"></i> <span class="tab-title">Buscar usuarios</span></a>
+ </li>
+ 
+ 
+ <li role="presentation">
+ <a aria-controls="catalog_search" class="keep_text" data-toggle="tab" href="#catalog_search" role="tab" title="Buscar en el catálogo"><i class="fa fa-fw fa-search"></i> <span class="tab-title">Buscar en el catálogo</span></a>
+ </li>
+ 
+ </ul>
+</div><!-- /#header_search -->
+<!-- /home-search.inc -->
+
+ 
+
+
+ 
+<div id="sub-header">
+ 
+ 
+ <nav id="breadcrumbs" aria-label="Breadcrumb" class="breadcrumb">
+ <ol>
+ 
+ 
+ 
+ <li>
+ 
+ <a href="/cgi-bin/koha/mainpage.pl" title="Inicio">Inicio</a>
+ 
+ </li>
+ 
+
+ 
+ 
+ </ol>
+ </nav>
+
+ 
+ <nav id="shortcut" class="shortcut">
+ 
+
+ <a class="toplinks" href="/cgi-bin/koha/help.pl" id="helper"><i class="fa fa-question-circle"></i> <span>Ayuda</span></a>
+</nav>
+
+</div>
+
+
+ <div id="container-main" class="container-fluid">
+ <div class="row">
+ <h1 class="sr-only">Inicio</h1>
+ <div class="col-sm-3">
+ 
+ 
+ </div> <!-- /.col-sm-2 -->
+ <div class="col-sm-9 col-lg-6">
+ <div class="row">
+ <div class="col-sm-6">
+ <ul class="biglinks-list">
+ 
+ <li>
+ <a class="icon_general icon_circulation" href="/cgi-bin/koha/circ/circulation-home.pl"><i class="fa fa-fw fa-exchange"></i>Circulación</a>
+ </li>
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_patrons" href="/cgi-bin/koha/members/members-home.pl"><i class="fa fa-fw fa-id-card-o"></i>Usuarios</a>
+ </li>
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_search" href="/cgi-bin/koha/catalogue/search.pl">
+ <span class="fa-stack">
+ <i class="fa fa-fw fa-book fa-stack-1x"></i>
+ <i class="fa fa-fw fa-search fa-stack-2x"></i>
+ </span>
+ Búsqueda avanzada </a>
+ </li>
+ <li>
+ <a class="icon_general icon_search" href="/cgi-bin/koha/catalogue/itemsearch.pl">
+ <span class="fa-stack">
+ <i class="fa fa-fw fa-list fa-stack-1x"></i>
+ <i class="fa fa-fw fa-search fa-stack-2x"></i>
+ </span>
+ Búsqueda de ítem </a>
+ </li>
+ 
+
+ <li>
+ <a class="icon_general icon_lists" href="/cgi-bin/koha/virtualshelves/shelves.pl"><i class="fa fa-fw fa-list-alt"></i>Listas</a>
+ </li>
+
+ 
+
+ <li>
+ <a class="icon_general icon_authorities" href="/cgi-bin/koha/authorities/authorities-home.pl"><i class="fa fa-fw fa-link"></i>Autoridades</a>
+ </li>
+ 
+
+ 
+
+ </ul>
+ </div> <!-- /.col-sm-6 -->
+ <div class="col-sm-6">
+ <ul class="biglinks-list">
+
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_cataloging" href="/cgi-bin/koha/cataloguing/cataloging-home.pl"><i class="fa fa-fw fa-tag"></i>Catalogación</a>
+ </li>
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_serials" href="/cgi-bin/koha/serials/serials-home.pl"><i class="fa fa-fw fa-newspaper-o"></i>Publicaciones periódicas</a>
+ <span class="biglink"></span>
+ </li>
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_acquisitions" href="/cgi-bin/koha/acqui/acqui-home.pl"><i class="fa fa-fw fa-gift"></i>Adquisiciones</a>
+ <span class="biglink"></span>
+ </li>
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_reports" href="/cgi-bin/koha/reports/reports-home.pl"><i class="fa fa-fw fa-pie-chart"></i>Informes</a>
+ </li>
+ 
+
+
+ 
+ <li>
+ <a class="icon_general icon_tools" href="/cgi-bin/koha/tools/tools-home.pl"><i class="fa fa-fw fa-wrench"></i>Herramientas</a>
+ </li>
+ 
+
+ 
+ <li>
+ <a class="icon_general icon_administration" href="/cgi-bin/koha/admin/admin-home.pl"><i class="fa fa-fw fa-cogs"></i>Administración de Koha</a>
+ </li>
+ 
+ <li>
+ <a class="icon_general icon_koha" href="/cgi-bin/koha/about.pl"><img alt="Logo SVG de Koha " src="/intranet-tmpl/prog/img/koha-egg.svg" /> Acerca de Koha</a>
+ </li>
+ </ul>
+ </div> <!-- /.col-sm-6 -->
+
+ </div> <!-- /.row -->
+ <div class="row">
+ <div class="col-sm-12">
+ 
+ 
+ <div id="area-pending" class="page-section">
+ 
+
+ 
+
+ 
+
+ 
+
+
+ 
+ <div class="pending-info" id="patron_updates_pending">
+ <a href="/cgi-bin/koha/members/members-update.pl">Usuarios que requieren modificaciones</a>:
+ <span class="pending-number-link">1</span>
+ </div>
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ </div>
+
+ 
+
+ </div> <!-- /.col-sm-12 -->
+ </div> <!-- /.row -->
+
+ 
+
+ <div class="row">
+ <div class="col-sm-12">
+ <div id="koha_version"><a href="https://koha-community.org">Koha 23.05.04</a></div>
+ </div>
+ </div>
+
+ </div> <!-- /.col-sm-9 -->
+
+ </div> <!-- /.row -->
+ </div> <!-- /.container-fluid -->
+
+
+<!-- the main div is closed in intranet-bottom.inc -->
+
+
+
+ </div>
+
+ 
+ <div id="changelanguage" class="navbar navbar-default navbar-fixed-bottom">
+ <div class="container-fluid">
+ <ul id="i18nMenu" class="nav navbar-nav">
+ 
+
+ 
+ 
+ 
+ 
+ <li class="navbar-text">
+ 
+ <span class="currentlanguage">Español</span>
+ 
+ </li>
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+ <li><a href="/cgi-bin/koha/changelanguage.pl?language=en">
+ 
+ English
+ 
+ </a></li>
+ 
+ 
+ 
+ 
+
+ 
+ </ul>
+ </div>
+ </div>
+ 
+
+ <span id="audio-alert"></span>
+ 
+ 
+
+
+
+
+
+
+ <script>
+       if (self === top) {
+           var antiClickjack = document.getElementById("antiClickjack");
+           antiClickjack.parentNode.removeChild(antiClickjack);
+       } else {
+           top.location = self.location;
+       }
+    </script>
+
+
+<script src="/intranet-tmpl/lib/jquery/jquery-3.6.0.min_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/jquery/jquery-migrate-3.3.2.min_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/jquery/jquery-ui-1.13.1.min_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/shortcut/shortcut_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/js-cookie/js.cookie-2.2.1.min_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/jquery/plugins/jquery.highlight-5_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/bootstrap/bootstrap.min_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/jquery/plugins/jquery.validate.min_23.0504000.js"></script>
+<!-- koha core js -->
+<script src="/intranet-tmpl/prog/js/staff-global_23.0504000.js"></script>
+
+
+
+
+<script src="/intranet-tmpl/lib/dayjs/dayjs.min_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/dayjs/plugin/utc_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/dayjs/plugin/timezone_23.0504000.js"></script>
+<script src="/intranet-tmpl/lib/dayjs/plugin/customParseFormat_23.0504000.js"></script>
+<script>
+    dayjs.extend(window.dayjs_plugin_utc);
+    dayjs.extend(window.dayjs_plugin_timezone);
+    dayjs.extend(window.dayjs_plugin_customParseFormat);
+</script>
+
+<!-- js-date-format.inc -->
+<script>
+    (function() {
+        var def_date_format = 'metric';
+        var def_time_format = '12hr';
+        var def_tz = 'America/El_Salvador';
+
+        var get_date_pattern = function(format) {
+            var date_pattern = 'YYYY-MM-DD';
+            if(format == 'us') date_pattern = 'MM/DD/YYYY';
+            if(format == 'metric') date_pattern = 'DD/MM/YYYY';
+            if(format == 'dmydot') date_pattern = 'DD.MM.YYYY';
+            return date_pattern;
+        };
+
+        var get_time_pattern = function(format) {
+            var time_pattern = 'HH:mm';
+            if(format == '12hr') time_pattern = 'hh:mm a';
+            return time_pattern;
+        };
+
+        /*
+         * A JS equivilent of the KohaDates TT Plugin. Passed an rfc3339 formatted date string,
+         * or JS Date, the function will return a date string formatted as per the koha instance config.
+         * Optionally accepts a dateformat parameter to allow override of the configured output format
+         * as well as a 'withtime' boolean denoting whether to include time or not in the output string.
+         */
+        window.$date = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if ( ! value.match(/^\d{4}-\d{2}-\d{2}$/ ) ) {
+                m = m.tz(tz);
+            }
+
+            var dateformat = (options&&options.dateformat)||def_date_format;
+            var withtime = (options&&options.withtime)||false;
+
+            if(dateformat=='rfc3339' && withtime) return m.format();
+
+            var timeformat = (options&&options.timeformat)||def_time_format;
+            var date_pattern = get_date_pattern(dateformat);
+            var time_pattern = !withtime?'':' '+get_time_pattern(timeformat);
+
+            return m.format(date_pattern+time_pattern);
+        }
+
+        window.$datetime = function(value, options) {
+            options = options||{};
+            options.withtime = true;
+            return $date(value, options);
+        };
+
+        window.$time = function(value, options) {
+            if(!value) return '';
+            var tz = (options&&options.tz)||def_tz;
+            var m = dayjs(value);
+            if(tz) m = m.tz(tz);
+
+            var dateformat = (options&&options.dateformat);
+            var timeformat = (dateformat=='rfc3339'&&'24hr')||(options&&options.timeformat)||def_time_format;
+
+            return m.format(get_time_pattern(timeformat)+(dateformat=='rfc3339'?':ss'+(!m.isUTC()?'Z':''):''))+(dateformat=='rfc3339' && m.isUTC()?'Z':'');
+        }
+
+        window.$date_to_rfc3339 = function(value, options) {
+            var dateformat = (options&&options.dateformat)||def_date_format;
+            let m = dayjs(value, get_date_pattern(dateformat));
+            return m.format("YYYY-MM-DD");
+        }
+
+    })();
+</script>
+<!-- / js-date-format.inc -->
+
+<!-- js-patron-get-age.inc -->
+
+<script>
+    (function() {
+
+        const tz = 'America/El_Salvador';
+        window.$get_age = function(dob, options) {
+            if(!dob) return '';
+
+            let today = new Date();
+            dob = new Date(dob);
+            if ( tz ) {
+                let today_tz = new Date(today.toLocaleString('en-US', {timeZone: tz}));
+                let diff = today.getTime() - today_tz.getTime();
+                today = new Date(today.getTime() - diff);
+
+                let dob_tz = new Date(dob.toLocaleString('en-US', {timeZone: tz}));
+                diff = dob.getTime() - dob_tz.getTime();
+                dob = new Date(dob.getTime() - diff);
+            }
+            let age = today.getFullYear() - dob.getFullYear();
+            let m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+    })();
+</script>
+<!-- / js-patron-get-age.inc -->
+
+<!-- js-patron-format-address.inc -->
+
+
+
+<script>
+    (function() {
+
+        const roadtypes = [];
+        let roadtypes_map = roadtypes.reduce((map, r) => {
+            map[r.street_type] = r;
+            return map;
+        }, {});
+
+        function member_display_address_style_us(data, line_break, include_li) {
+            let address = "";
+            if ( data.address || data.address2 ) {
+                if ( data.address ) {
+                    let roadtype_desc = '';
+                    if ( data.street_type ) {
+                        roadtype_desc = roadtypes_map[data.street_type] ? roadtypes_map[data.street_type].street_type : data.street_type;
+                    }
+                    address += include_li ? '<li class="patronaddress1">' : '';
+                    address += escape_str(data.street_number) + ' ' + escape_str(data.address) + ' ' + escape_str(roadtype_desc);
+                    address += include_li ? '</li>' : '';
+                }
+            }
+            if ( data.address2 ) {
+                address += include_li ? '<li class="patronaddress2">' : ' ';
+                address += escape_str(data.address2);
+                address += include_li ? '</li>' : '';
+            }
+            if ( data.city || data.postal_code || data.state || data.country ) {
+                address += include_li ? '<li class="patroncity">' : ' ';
+                address += escape_str(data.city);
+                if ( data.state ) {
+                    if ( data.city ) {
+                        address += ', ';
+                    }
+                    address += escape_str(data.state);
+                }
+                if ( data.postal_code ) {
+                    address += " " + escape_str(data.postal_code);
+                }
+                if ( data.country ) {
+                    if ( data.postal_code || data.state || data.city ) {
+                        address += ', ';
+                    }
+                    address += escape_str(data.country)
+                }
+                address += include_li ? '</li>' : '';
+            }
+
+            return address;
+        }
+
+        function member_display_address_style_de(data, line_break, include_li) {
+            let address = "";
+            if ( data.address || data.address2 ) {
+                if ( data.address ) {
+                    let roadtype_desc = '';
+                    if ( data.street_type ) {
+                        roadtype_desc = roadtypes_map[data.street_type] ? roadtypes_map[data.street_type].street_type : data.street_type;
+                    }
+                    address += include_li ? '<li class="patronaddress1">' : ' ';
+                    address += escape_str(data.address) + ' ' + escape_str(roadtype_desc) + escape_str(data.street_number);
+                    address += include_li ? '</li>' : '';
+                }
+            }
+            if ( data.address2 ) {
+                address += include_li ? '<li class="patronaddress2">' : ' ';
+                address += escape_str(data.address2);
+                address += include_li ? '</li>' : '';
+            }
+            if ( data.city || data.postal_code || data.state || data.country ) {
+                address += include_li ? '<li class="patroncity">' : ' ';
+                address += escape_str(data.postal_code) + ' ' + escape_str(data.city);
+                address += data.state   ? line_break + escape_str(data.state)   : '';
+                address += data.country ? line_break + escape_str(data.country) : '';
+                address += include_li ? '</li>' : '';
+            }
+
+            return address;
+        }
+
+        function member_display_address_style_fr(data, line_break, include_li) {
+            let address = "";
+            if ( data.address || data.address2 ) {
+                if ( data.address ) {
+                    let roadtype_desc = '';
+                    if ( data.street_type ) {
+                        roadtype_desc = roadtypes_map[data.street_type] ? roadtypes_map[data.street_type].street_type : data.street_type;
+                    }
+                    address += include_li ? '<li class="patronaddress1">' : '';
+                    address += escape_str(data.street_number) + ' ' + escape_str(roadtype_desc) + escape_str(data.address);
+                    address += include_li ? '</li>' : '';
+                }
+            }
+            if ( data.address2 ) {
+                address += include_li ? '<li class="patronaddress2">' : ' ';
+                address += escape_str(data.address2);
+                address += include_li ? '</li>' : '';
+            }
+            if ( data.city || data.postal_code || data.state || data.country ) {
+                address += include_li ? '<li class="patroncity">' : ' ';
+                address += escape_str(data.postal_code) + ' ' + escape_str(data.city);
+                address += data.state   ? line_break + escape_str(data.state)   : '';
+                address += data.country ? line_break + escape_str(data.country) : '';
+                address += include_li ? '</li>' : '';
+            }
+
+            return address;
+        }
+
+        window.$format_address = function(data, options) {
+            let line_break = options && options.no_line_break ? ' ' : '<br/>';
+            let include_li = options && options.include_li;return member_display_address_style_us(data, line_break, include_li);}
+
+    })();
+</script>
+<!-- / js-patron-format-address.inc -->
+
+
+<!-- validator-strings.inc -->
+<script>
+    $(document).ready(function(){
+        jQuery.extend(jQuery.validator.messages, {
+            required: _("Este campo es obligatorio."),
+            remote: _("Por favor arregle este campo."),
+            email: _("Por favor ingrese una dirección de correo electrónico válida."),
+            url: _("Por favor ingrese una URL válida."),
+            date: _("Por favor ingrese una fecha válida."),
+            dateISO: _("Por favor ingrese una fecha válida (ISO)."),
+            number: _("Por favor ingreso un número válido."),
+            digits: _("Por favor ingrese solo dígitos."),
+            equalTo: _("Por favor ingrese el mismo valor nuevamente."),
+            number: _("Por favor ingrese una cantidad en el formato válido: 0.00"),
+            maxlength: $.validator.format(_("Por favor ingrese no más de {0} caracteres.")),
+            minlength: $.validator.format(_("Por favor ingrese al menos {0} caracteres.")),
+            rangelength: $.validator.format(_("Por favor ingrese un valor entre {0} y {1} caracteres de largo.")),
+            range: $.validator.format(_("Por favor ingrese un valor entre {0} y {1}.")),
+            max: $.validator.format(_("Por favor ingrese un valor menor que o igual a {0}.")),
+            min: $.validator.format(_("Por favor ingrese un valor mayor que o igual a {0}.")),
+            phone: $.validator.format(_("Por favor ingreso un número de teléfono válido."))
+        });
+    });
+</script>
+<!-- / validator-strings.inc -->
+
+
+
+<!-- js_includes.inc -->
+
+ <script src="/intranet-tmpl/prog/js/basket_23.0504000.js"></script>
+
+
+
+ <script src="/intranet-tmpl/prog/js/localcovers_23.0504000.js"></script>
+
+
+
+
+<script>
+    var defaultPatronSearchFields = "firstname,middle_name,surname,othernames,cardnumber,userid";
+    var defaultPatronSearchMethod = "starts_with";
+    var extendedPatronAttributes = "1";
+    var loggedInLibrary = '1';
+    var singleBranchMode = '';
+</script>
+
+ <script>
+    // PatronAutoComplete
+    var loggedInClass = "";
+    $(document).ready(function(){
+        
+            if ( $("#findborrower").length ) {
+                patron_autocomplete($("#findborrower"), { 'link-to': 'circ' });
+            }
+        
+        if ( $("#searchmember").length ) {
+            patron_autocomplete($("#searchmember"), { 'link-to': 'patron' });
+        }
+    });
+    </script>
+
+<!-- / js_includes.inc -->
+
+ 
+ <script>
+    //<![CDATA[
+    var MSG_CONFIRM_DELETE = _("¿Está seguro de querer eliminar este ítem de noticia? Esto no puede deshacerse.");
+        $(document).ready(function(){
+            $(".news_delete").on("click", function(){
+                return confirmDelete(MSG_CONFIRM_DELETE);
+            });
+        });
+    //]]>
+    </script>
+
+ 
+
+
+</body>
+</html>
+

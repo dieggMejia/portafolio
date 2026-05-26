@@ -1,0 +1,93 @@
+{
+  "name": "Agendamiento de Citas con IA",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "webhook-agendar-cita",
+        "options": {}
+      },
+      "id": "e21b7c84-18c2-45e0-9946-b6fb89758e5f",
+      "name": "Webhook Recepción",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "prompt": "Extrae el nombre, fecha y hora de la siguiente solicitud de cita: {{$json.body.mensaje}}",
+        "model": "gpt-3.5-turbo"
+      },
+      "id": "a156db72-a1f9-4b68-8092-23c21af2843d",
+      "name": "Extracción Entidades IA",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "calendarId": "primary",
+        "start": "={{$json.extracted_date}}T{{$json.extracted_time}}:00",
+        "end": "={{$json.extracted_date}}T{{$json.extracted_end_time}}:00",
+        "summary": "=Cita con {{$json.extracted_name}}"
+      },
+      "id": "d8213892-7f91-45a2-8b43-b9df8095c52c",
+      "name": "Google Calendar",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "to": "={{$json.email}}",
+        "subject": "Confirmación de su cita",
+        "text": "=Hola {{$json.extracted_name}}, su cita ha sido confirmada para el {{$json.extracted_date}} a las {{$json.extracted_time}}."
+      },
+      "id": "b91f9b1c-99c0-43f1-b922-0d17d5d2c0b2",
+      "name": "Enviar Email Confirmación",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Recepción": {
+      "main": [
+        [
+          {
+            "node": "Extracción Entidades IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extracción Entidades IA": {
+      "main": [
+        [
+          {
+            "node": "Google Calendar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar": {
+      "main": [
+        [
+          {
+            "node": "Enviar Email Confirmación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "f8a0e888-c71c-43f5-9cc3-1a2f643e9d89"
+}

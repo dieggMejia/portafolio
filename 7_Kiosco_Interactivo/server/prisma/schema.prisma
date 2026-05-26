@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Area {
+  id         Int      @id @default(autoincrement())
+  name       String
+  parentArea String?
+  capacity   Int      @default(20)
+  isActive   Boolean  @default(true)
+  
+  accessLogs AccessLog[]
+}
+
+model AccessLog {
+  id          Int       @id @default(autoincrement())
+  studentCip  String
+  studentName String
+  career      String
+  
+  areaId      Int
+  entryTime   DateTime  @default(now())
+  exitTime    DateTime?
+  
+  area        Area      @relation(fields: [areaId], references: [id])
+  
+  @@index([studentCip])
+  @@index([areaId])
+  @@index([entryTime])
+}
+
+model Loan {
+  id             Int       @id @default(autoincrement())
+  studentCip     String
+  studentName    String
+  career         String
+  itemType       String
+  inventoryCode  String?
+  status         String    @default("ACTIVO")
+  createdAt      DateTime  @default(now())
+  returnTime     DateTime?
+
+  @@index([studentCip])
+  @@index([createdAt])
+  @@index([inventoryCode])
+  @@index([status])
+}
+
+model KioskResource {
+  id             Int       @id @default(autoincrement())
+  kohaItemnumber String    @unique
+  resourceType   String
+  displayName    String
+  isAvailable    Boolean   @default(true)
+  isBlocked      Boolean   @default(false)
+  loanExpiry     DateTime?
+  lastSync       DateTime  @updatedAt
+
+  @@index([kohaItemnumber])
+  @@index([resourceType])
+}
+
+model Reservation {
+  id          Int      @id @default(autoincrement())
+  cif         String
+  name        String
+  email       String?
+  room        String
+  date        String   // Format: YYYY-MM-DD
+  startTime   String   // Format: HH:mm
+  endTime     String   // Format: HH:mm
+  status      String   @default("confirmed") // confirmed, cancelled, checked_in
+  topic       String?
+  facultad    String?
+  createdAt   DateTime @default(now())
+
+  @@index([cif])
+  @@index([date])
+}

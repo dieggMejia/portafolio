@@ -1,0 +1,16 @@
+# Secrets & Credentials
+*.env
+.env
+google-auth.json
+**/google-auth.json
+
+# Node
+node_modules/
+package-lock.json
+
+# Database
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

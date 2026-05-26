@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciando sesión en Koha...</title>
+</head>
+
+<body onload="document.forms[0].submit()">
+    <div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+        <h2>Iniciando sesión en Koha Staff Interface...</h2>
+        <p>Por favor, espera un momento.</p>
+    </div>
+
+    <form action="https://biblioteca.uees.edu.sv:801/cgi-bin/koha/mainpage.pl" method="POST" style="display:none;">
+        <input type="hidden" name="koha_login_context" value="intranet">
+        <input type="hidden" name="userid" value="Kioscoad">
+        <input type="hidden" name="password" value="Kioscoad">
+    </form>
+</body>
+
+</html>
